@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://www.study-mate.in/batches by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 16:22:41 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunny Kgs Batches - Batches</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-dark: #0f0c29;
+      --primary-light: #302b63;
+      --accent: #ffd700;
+      --accent-glow: rgba(255, 215, 0, 0.4);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --text-color: #ffffff;
+      --text-secondary: #b0b0c0;
+      --radius: 20px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    /* Background particles */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(255, 215, 0, 0.3);
+      border-radius: 50%;
+      animation: float 12s infinite linear;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) translateX(80px);
+        opacity: 0;
+      }
+    }
+
+    /* HEADER */
+    .common-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+      padding: 1rem 1.5rem 1rem 1rem;
+      background: linear-gradient(90deg, rgba(26, 35, 126, 0.95), rgba(48, 43, 99, 0.95));
+      backdrop-filter: blur(10px);
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+
+    .back-button {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 107, 53, 0.2));
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      font-size: 1em;
+      flex-shrink: 0;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(135deg, var(--accent), #ff6b35);
+      color: #1a1a2e;
+      transform: translateX(-3px);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .back-button .material-icons {
+      font-size: 20px;
+      filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .header-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent), #ff6b35);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .header-icon .material-icons {
+      font-size: 26px;
+      color: #1a1a2e;
+    }
+
+    .header-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, #ffd700, #ff6b35, #fff);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+      animation: shimmer 4s ease-in-out infinite;
+      line-height: 1.2;
+    }
+
+    .header-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* SEARCH */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2rem auto;
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 24px 16px 50px;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow), 0 4px 20px rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .controls::before {
+      content: 'search';
+      font-family: 'Material Icons';
+      position: absolute;
+      left: 20px;
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    /* GRID */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* CARD */
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+      transition: left 0.6s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(255, 215, 0, 0.25), 0 0 60px rgba(255, 215, 0, 0.1);
+      border-color: rgba(255, 215, 0, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-content h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 15px;
+    }
+
+    .btn-fav {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 10px 20px;
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 53, 0.05));
+      color: var(--accent);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-fav::before {
+      content: 'favorite_border';
+      font-family: 'Material Icons';
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+    }
+
+    .btn-fav:hover {
+      transform: scale(1.05) translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3), 0 0 20px rgba(255, 215, 0, 0.1);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 107, 53, 0.1));
+    }
+
+    .btn-fav:hover::before {
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+    }
+
+    /* Favorited / Active State */
+    .btn-fav.active {
+      background: linear-gradient(135deg, #ffd700 0%, #ff6b35 50%, #ff8c42 100%);
+      color: #1a1a2e;
+      border: 2px solid transparent;
+      box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5), 0 0 30px rgba(255, 215, 0, 0.3);
+      font-weight: 700;
+      animation: favPulse 2s infinite;
+    }
+
+    .btn-fav.active::before {
+      content: 'favorite';
+      font-family: 'Material Icons';
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    .btn-fav.active:hover {
+      transform: scale(1.08) translateY(-3px);
+      box-shadow: 0 10px 35px rgba(255, 107, 53, 0.6), 0 0 40px rgba(255, 215, 0, 0.4);
+      animation: none;
+    }
+
+    @keyframes favPulse {
+      0%, 100% {
+        box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5), 0 0 30px rgba(255, 215, 0, 0.3);
+      }
+      50% {
+        box-shadow: 0 8px 30px rgba(255, 107, 53, 0.7), 0 0 40px rgba(255, 215, 0, 0.5);
+      }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.15); }
+    }
+
+    /* Loading shimmer effect */
+    .loading-card {
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer-bg 1.5s infinite;
+      border-radius: var(--radius);
+      height: 350px;
+    }
+
+    @keyframes shimmer-bg {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @media (max-width: 768px) {
+      .common-header {
+        padding: 0.8rem 1rem;
+        gap: 12px;
+      }
+      .header-title { font-size: 1.1rem; }
+      .header-subtitle { font-size: 0.65rem; }
+      .header-icon {
+        width: 38px;
+        height: 38px;
+      }
+      .header-icon .material-icons {
+        font-size: 22px;
+      }
+      .back-button {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+      }
+      .grid-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      .card img { height: 180px; }
+    }
+
+    @media (max-width: 480px) {
+      .common-header {
+        padding: 0.7rem 0.8rem;
+        gap: 10px;
+      }
+      .header-title { font-size: 1rem; }
+      .header-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+      .header-icon .material-icons {
+        font-size: 20px;
+      }
+      .back-button {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--accent), #ff6b35);
+        border: none;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+      }
+      .back-button .material-icons {
+        font-size: 22px;
+        color: #1a1a2e;
+        filter: none;
+        margin: 0;
+      }
+      .back-button span:last-child {
+        display: none;
+      }
+      .back-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background particles -->
+  <div class="bg-particles" id="particles"></div>
+
+  <header class="common-header">
+    <button class="back-button" onclick="location.href='home.html'">
+      <span class="material-icons">arrow_back</span>
+      <span>Home</span>
+    </button>
+    <div class="header-content">
+      <div class="header-icon">
+        <span class="material-icons">school</span>
+      </div>
+      <div class="header-title-wrapper">
+        <h1 class="header-title">Sunny Kgs Batches</h1>
+        <span class="header-subtitle">All Courses</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="search" class="search-input" placeholder="Search batches..." oninput="filterBatches()">
+  </div>
+
+  <div class="grid-container" id="batchesGrid"></div>
+
+  <script>
+    // Generate background particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 12 + 's';
+        particle.style.animationDuration = (8 + Math.random() * 8) + 's';
+        container.appendChild(particle);
+      }
+    }
+    createParticles();
+
+    let allBatches = [];
+
+    async function loadBatches() {
+      const grid = document.getElementById('batchesGrid');
+      grid.innerHTML = '<p style="text-align:center; color:#b0b0c0; padding:3rem;">Loading batches...</p>';
+      try {
+        const res = await fetch('https://sunnyji7256.github.io/kgs_batch_list/New_Sunny.json');
+        allBatches = await res.json();
+        renderBatches(allBatches);
+      } catch (e) {
+        grid.innerHTML = '<p style="text-align:center; color:#ff6b35; padding:3rem;">Error loading batches.</p>';
+      }
+    }
+
+    function isFav(id) {
+      const favs = JSON.parse(localStorage.getItem('favouriteCourses') || '[]');
+      return favs.some(f => String(f.id) === String(id));
+    }
+
+    function toggleFav(batch) {
+      let favs = JSON.parse(localStorage.getItem('favouriteCourses') || '[]');
+      const exists = favs.some(f => String(f.id) === String(batch.id));
+      if (exists) {
+        favs = favs.filter(f => String(f.id) !== String(batch.id));
+      } else {
+        favs.push(batch);
+      }
+      localStorage.setItem('favouriteCourses', JSON.stringify(favs));
+      filterBatches();
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return 'N/A';
+      const date = new Date(dateStr);
+      const options = { day: '2-digit', month: 'short', year: 'numeric' };
+      return date.toLocaleDateString('en-GB', options).replace(/ /g, ' ');
+    }
+
+    function renderBatches(list) {
+      const grid = document.getElementById('batchesGrid');
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = '<p style="text-align:center; color:#888; padding:3rem;">No batches found.</p>';
+        return;
+      }
+
+      list.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.addEventListener('click', () => window.location = '/batch/' + b.id);
+
+        const img = document.createElement('img');
+        img.src = b.image_large || '';
+        img.alt = b.title || 'Batch Image';
+        card.appendChild(img);
+
+        const content = document.createElement('div');
+        content.className = 'card-content';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = b.title || '';
+
+        const p = document.createElement('p');
+        p.textContent = 'Start: ' + formatDate(b.start_at);
+
+        const btn = document.createElement('button');
+        btn.className = 'btn-fav' + (isFav(b.id) ? ' active' : '');
+        btn.textContent = isFav(b.id) ? ' Saved' : ' Add to Favorites';
+        btn.addEventListener('click', ev => { ev.stopPropagation(); toggleFav(b); });
+
+        content.appendChild(h3);
+        content.appendChild(p);
+        content.appendChild(btn);
+        card.appendChild(content);
+        grid.appendChild(card);
+      });
+    }
+
+    function filterBatches() {
+      const q = document.getElementById('search').value.toLowerCase();
+      renderBatches(allBatches.filter(b => b.title.toLowerCase().includes(q)));
+    }
+
+    window.addEventListener('DOMContentLoaded', loadBatches);
+  </script>
+</body>
+
+<!-- Mirrored from https://www.study-mate.in/batches by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 16:22:41 GMT -->
+</html>

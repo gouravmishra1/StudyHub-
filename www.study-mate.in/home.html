@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- Mirrored from https://www.study-mate.in/home by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 16:22:29 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny X Khan Global Studies - Home</title>
+
+    <script src="../cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async function(OneSignal) {
+            await OneSignal.init({
+                appId: "4e7cbc25-0a8b-4d6e-a4fa-fe38def5a191",
+                safari_web_id: "web.onesignal.auto.2bb5f943-5f36-4c5b-98f3-fab8c5252044",
+                notifyButton: {
+                    enable: true,
+                },
+            });
+        });
+    </script>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 215, 0, 0.4);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .header {
+            background: linear-gradient(90deg, rgba(26, 35, 126, 0.95) 0%, rgba(48, 43, 99, 0.95) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .logo-img {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 4px 15px rgba(0, 0, 0, 0.3);
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        .brand-title {
+            font-size: 1.8em;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 215, 0, 0.4);
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tg-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin-left: auto;
+        }
+
+        .tg-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #229ED9 0%, #1769aa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(34, 158, 217, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .tg-logo img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .tg-link:hover .tg-logo {
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 0 25px rgba(34, 158, 217, 0.9);
+        }
+
+        /* Modern RGB Marquee */
+        .rgb-marquee {
+            width: 100%;
+            background: linear-gradient(90deg, #1a237e 0%, #0d1642 50%, #1a237e 100%);
+            padding: 12px 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+            border-top: 2px solid rgba(255, 215, 0, 0.5);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 5;
+        }
+
+        .rgb-marquee::before,
+        .rgb-marquee::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .rgb-marquee::before {
+            left: 0;
+            background: linear-gradient(90deg, #1a237e, transparent);
+        }
+
+        .rgb-marquee::after {
+            right: 0;
+            background: linear-gradient(270deg, #1a237e, transparent);
+        }
+
+        .rgb-marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(90deg,
+                    #ff0066, #ff6b35, #ffd700, #00ff88,
+                    #00ccff, #aa00ff, #ff0066);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: marquee 20s linear infinite, rgbShift 3s linear infinite;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            white-space: nowrap;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        @keyframes rgbShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, rgba(255, 253, 231, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .grid-item:hover::before {
+            left: 100%;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3), 0 0 60px rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+
+        .grid-item .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 107, 53, 0.2) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .grid-item:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .material-icons {
+            font-size: 40px;
+            color: #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .grid-item:hover .material-icons {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+        }
+
+        .grid-item h3 {
+            font-size: 1.2em;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin: 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .fav-section {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: rgba(255, 253, 231, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 5;
+        }
+
+        .fav-section h2 {
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .fav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .fav-card {
+            background: linear-gradient(135deg, rgba(255, 251, 231, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border-radius: 15px;
+            padding: 16px;
+            width: 280px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .fav-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+
+        .fav-title {
+            color: #ffd700;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .fav-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            max-width: 95vw;
+            max-height: 90vh;
+            width: 900px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, #1a237e 0%, #0d1642 100%);
+            color: #fff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: auto;
+            background: #0f0f1a;
+            padding: 20px;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 107, 53, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 25px 0;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(26, 35, 126, 0.6);
+        }
+
+        .back-button .material-icons {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        /* Favourites Tabs */
+        .fav-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .fav-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 30px;
+            color: #b0b0c0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .fav-tab:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: rgba(255, 215, 0, 0.5);
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .fav-tab.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 107, 53, 0.2) 100%);
+            border-color: #ffd700;
+            color: #ffd700;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .fav-tab .material-icons {
+            font-size: 20px;
+        }
+
+        .fav-content {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .fav-tabs {
+                gap: 10px;
+            }
+            .fav-tab {
+                padding: 10px 18px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* Popup Styling */
+        #popupOverlay {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+        }
+
+        #popupContent {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+            border: 2px solid rgba(255, 215, 0, 0.5) !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+        }
+
+        #popupContent h2 {
+            color: #ffd700 !important;
+        }
+
+        #popupContent p {
+            color: #b0b0c0 !important;
+        }
+
+        #popupContent a {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%) !important;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4) !important;
+            transition: all 0.3s ease !important;
+        }
+
+        #popupContent a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-title {
+                font-size: 1.2em;
+            }
+
+            .logo-img {
+                height: 45px;
+                width: 45px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+            }
+
+            .rgb-marquee {
+                font-size: 1rem;
+                padding: 10px 0;
+            }
+        }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NL1TBD5YXB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-NL1TBD5YXB');
+    </script>
+</head>
+
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="header">
+        <span class="brand-title">
+            <img src="../i.postimg.cc/x1M0YN5Z/sunny.jpg" class="logo-img" alt="Logo">
+            Sunny X Khan Global Studies
+        </span>
+        <a class="tg-link" href="https://t.me/piu_piu_56" target="_blank" title="Join Telegram">
+            <span class="tg-logo">
+                <img src="../cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="TG">
+            </span>
+        </a>
+    </div>
+
+    <div class="rgb-marquee">
+        <span>Welcome to Sunny X Khan Global Studies | Learn, Grow, Succeed | Join Our Telegram for Latest Updates</span>
+    </div>
+
+    <div class="grid-container" id="mainGrid">
+        <div class="grid-item" onclick="location.href='batches.html'">
+            <div class="icon-wrapper">
+                <span class="material-icons">school</span>
+            </div>
+            <h3>KGS Batches</h3>
+        </div>
+        <div class="grid-item" onclick="showAllFavourites()">
+            <div class="icon-wrapper">
+                <span class="material-icons">favorite</span>
+            </div>
+            <h3>My Favourites</h3>
+        </div>
+        <div class="grid-item" onclick="window.open('https://test.study-mate.in/','_blank')">
+            <div class="icon-wrapper">
+                <span class="material-icons">assignment</span>
+            </div>
+            <h3>Test Series</h3>
+        </div>
+        <div class="grid-item" onclick="window.open('https://ncert.nic.in/textbook.php','_blank')">
+            <div class="icon-wrapper">
+                <span class="material-icons">menu_book</span>
+            </div>
+            <h3>NCERT Books</h3>
+        </div>
+        <div class="grid-item" onclick="window.open('https://t.me/piu_piu_56','_blank')">
+            <div class="icon-wrapper">
+                <span class="material-icons" style="color:#229ED9;">telegram</span>
+            </div>
+            <h3>Join Telegram Channel</h3>
+        </div>
+        <div class="grid-item" onclick="window.open('https://t.me/piu_piu_56','_blank')">
+            <div class="icon-wrapper">
+                <span class="material-icons" style="color:#25D366;">
+                    <img src="../cdn-icons-png.flaticon.com/512/3670/3670051.png" alt="WA"
+                        style="width: 40px; height: 40px;">
+                </span>
+            </div>
+            <h3>Join WhatsApp Channel</h3>
+        </div>
+    </div>
+
+    <div class="fav-section" id="favSection" style="display:none;">
+        <button onclick="hideFavourites()" class="back-button">
+            <span class="material-icons">arrow_back</span>
+            Back to Home
+        </button>
+        <h2>My Favourites</h2>
+
+        <!-- Tabs -->
+        <div class="fav-tabs">
+            <button class="fav-tab active" onclick="switchFavTab('batches')" id="tabBatches">
+                <span class="material-icons">school</span>
+                Batches
+            </button>
+            <button class="fav-tab" onclick="switchFavTab('testseries')" id="tabTestSeries">
+                <span class="material-icons">assignment</span>
+                Test Series
+            </button>
+        </div>
+
+        <div class="fav-content" id="favBatchesContent">
+            <div class="fav-list" id="favList"></div>
+        </div>
+        <div class="fav-content" id="favTestSeriesContent" style="display:none;">
+            <div class="fav-list" id="favTestSeriesList"></div>
+        </div>
+    </div>
+
+    <div id="modalView" style="display:none;"></div>
+
+    <!-- Popup Section -->
+    <div id="popupOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+    background:rgba(0,0,0,0.4); z-index:2000; display:flex; justify-content:center; align-items:center;
+    opacity:0; transition: opacity 0.4s ease;">
+
+        <div id="popupContent" style="background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color:white; border-radius:15px; padding:25px 20px; text-align:center; width:85%; max-width:350px;
+        position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.2); transform: scale(0.8); transition: transform 0.4s ease;">
+
+            <button onclick="closePopup()" style="position:absolute; top:10px; right:15px; background:white; border:none;
+            color:#ff4d4d; font-size:22px; font-weight:bold; cursor:pointer; width:35px; height:35px;
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+            box-shadow:0 3px 8px rgba(0,0,0,0.2); transition: transform 0.2s ease;">×</button>
+
+            <img src="../cdn-icons-png.flaticon.com/512/2111/2111646.png" width="70" height="70"
+                style="margin-bottom:12px;">
+            <h2 style="margin-bottom:8px;">Join Our Telegram Channel!</h2>
+            <p style="color:#e0e0e0; margin-bottom:18px;">Stay updated with latest updates and new website links if
+                banned.</p>
+            <a href="https://t.me/piu_piu_56" target="_blank"
+                style="background:#ff6b81; color:white; text-decoration:none; padding:12px 28px;
+            border-radius:10px; font-weight:bold; display:inline-block; transition: background 0.3s ease;">JOIN
+                NOW</a>
+        </div>
+    </div>
+
+    <script>
+        // Generate background particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ---- Auto Fullscreen ----
+        window.addEventListener("load", () => {
+            const docEl = document.documentElement;
+            if (docEl.requestFullscreen) {
+                docEl.requestFullscreen().catch(() => { });
+            } else if (docEl.webkitRequestFullscreen) {
+                docEl.webkitRequestFullscreen();
+            } else if (docEl.msRequestFullscreen) {
+                docEl.msRequestFullscreen();
+            }
+        });
+
+        // Show popup after 0.5 seconds and PLAY MUSIC via popup interaction
+        window.onload = function () {
+            setTimeout(() => {
+                openPopup();
+            }, 500);
+        };
+
+        function openPopup() {
+            const overlay = document.getElementById('popupOverlay');
+            const content = document.getElementById('popupContent');
+            overlay.style.display = 'flex';
+            void overlay.offsetWidth;
+            overlay.style.opacity = '1';
+            content.style.transform = 'scale(1)';
+
+            // Music play
+            var music = document.getElementById('bgMusic');
+            setTimeout(() => {
+                music.play().catch(e => {
+                    console.log("AutoPlay blocked? Will try on popup button click:", e);
+                });
+            }, 100);
+        }
+
+        function closePopup() {
+            const overlay = document.getElementById('popupOverlay');
+            const content = document.getElementById('popupContent');
+            overlay.style.opacity = '0';
+            content.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 400);
+        }
+
+        // Combined Favourites
+        function showAllFavourites() {
+            renderFavBatches();
+            renderFavTestSeries();
+            document.getElementById('mainGrid').style.display = 'none';
+            document.getElementById('favSection').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideFavourites() {
+            document.getElementById('favSection').style.display = 'none';
+            document.getElementById('mainGrid').style.display = 'grid';
+        }
+
+        function switchFavTab(tab) {
+            const batchesTab = document.getElementById('tabBatches');
+            const testSeriesTab = document.getElementById('tabTestSeries');
+            const batchesContent = document.getElementById('favBatchesContent');
+            const testSeriesContent = document.getElementById('favTestSeriesContent');
+
+            if (tab === 'batches') {
+                batchesTab.classList.add('active');
+                testSeriesTab.classList.remove('active');
+                batchesContent.style.display = 'block';
+                testSeriesContent.style.display = 'none';
+            } else {
+                batchesTab.classList.remove('active');
+                testSeriesTab.classList.add('active');
+                batchesContent.style.display = 'none';
+                testSeriesContent.style.display = 'block';
+            }
+        }
+
+        function renderFavBatches() {
+            const favs = JSON.parse(localStorage.getItem('favouriteCourses') || '[]');
+            const favList = document.getElementById('favList');
+            if (favs.length === 0) {
+                favList.innerHTML = '<p style="color:#888; text-align:center; width:100%;">No favourite batches yet.</p>';
+            } else {
+                favList.innerHTML = favs.map(batch => `
+                <div class="fav-card" onclick="window.location.href='/batch/${batch.id}'" style="margin-bottom:16px;cursor:pointer;">
+                    <div class="fav-title" style="font-weight:bold;margin-bottom:6px;">${batch.title}</div>
+                    <img src="${batch.image_large}" alt="${batch.title}" style="width:100%;border-radius:6px;">
+                    <div style="font-size:0.95em;color:#888;margin-top:6px;">Start: ${new Date(batch.start_at).toLocaleDateString()}</div>
+                </div>
+            `).join('');
+            }
+        }
+
+        function renderFavTestSeries() {
+            const favs = JSON.parse(localStorage.getItem('favouriteTestSeries') || '[]');
+            const favList = document.getElementById('favTestSeriesList');
+            if (favs.length === 0) {
+                favList.innerHTML = '<p style="color:#888; text-align:center; width:100%;">No favourite test series yet.</p>';
+            } else {
+                favList.innerHTML = favs.map(test => `
+                <div class="fav-card" onclick="window.location.href='/test-series/${test.id}'" style="margin-bottom:16px;cursor:pointer;">
+                    <div class="fav-title" style="font-weight:bold;margin-bottom:6px;">${test.title}</div>
+                    <img src="${test.thumb}" alt="${test.title}" style="width:100%;border-radius:6px;">
+                    <div style="font-size:0.95em;color:#888;margin-top:6px;">${test.total_quizzes || 0} Tests | ${test.total_questions || 0} Questions</div>
+                </div>
+            `).join('');
+            }
+        }
+
+        // Music fallback on interaction
+        document.getElementById('popupContent').addEventListener('click', function () {
+            var music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("already playing?"));
+        }, { once: true });
+
+        document.body.addEventListener('click', function initMusicOnBody() {
+            var music = document.getElementById('bgMusic');
+            music.play().catch(e => { });
+            document.body.removeEventListener('click', initMusicOnBody);
+        }, { once: true });
+    </script>
+</body>
+
+
+<!-- Mirrored from https://www.study-mate.in/home by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 16:22:40 GMT -->
+</html>
