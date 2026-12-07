@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hub — Smart Learning & Batch Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --border: #334155;
+      --badge-bg: rgba(59, 130, 246, 0.15);
+      --badge-text: #93c5fd;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); transition: background 0.25s, color 0.25s; line-height: 1.5; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; display: grid; place-items: center; font-weight: 700;
+    }
+    nav { display: flex; gap: 0.5rem; align-items: center; }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 0.5rem 0.9rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .nav-btn.active { background: var(--badge-bg); color: var(--badge-text); }
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 0.45rem 0.75rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+
+    /* Container */
+    .container { max-width: 1050px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff; border-radius: 18px; padding: 2rem 1.75rem;
+      margin-bottom: 1.75rem; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
+    }
+    .hero h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .hero p { opacity: 0.9; font-size: 0.95rem; max-width: 520px; }
+    .hero-actions { display: flex; gap: 0.75rem; margin-top: 1.1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.65rem 1.2rem; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      border: none; cursor: pointer; transition: 0.2s;
+    }
+    .btn-white { background: #fff; color: #1e3a8a; }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    /* Focus Timer Card inside Hero */
+    .timer-box {
+      background: rgba(15, 23, 42, 0.35); backdrop-filter: blur(8px);
+      padding: 1.1rem 1.4rem; border-radius: 14px; text-align: center; min-width: 210px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .timer-display { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0.25rem 0; }
+    .timer-controls { display: flex; gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
+    .t-btn {
+      padding: 0.35rem 0.75rem; border-radius: 6px; border: none; font-size: 0.8rem;
+      font-weight: 600; cursor: pointer; background: #fff; color: #0f172a;
+    }
+
+    /* Search & Filter */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between;
+      align-items: center; margin-bottom: 1.25rem;
+    }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 0.7rem 1rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem;
+    }
+    .filter-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .chip {
+      padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Grid & Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.35rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .badge {
+      display: inline-block; padding: 0.25rem 0.65rem; border-radius: 6px;
+      background: var(--badge-bg); color: var(--badge-text); font-size: 0.75rem; font-weight: 600; margin-bottom: 0.75rem;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.1rem; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 0.9rem; border-top: 1px solid var(--border);
+    }
+    .tag { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .btn-primary {
+      background: var(--primary); color: #fff; padding: 0.5rem 1rem;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 600; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: none; place-items: center; padding: 1rem; z-index: 100;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 460px; width: 100%; padding: 1.5rem; box-shadow: var(--shadow);
+    }
+    .modal h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .modal ul { margin: 0.75rem 0 1.25rem 1.2rem; color: var(--muted); font-size: 0.9rem; }
+    .modal li { margin-bottom: 0.4rem; }
+
+    /* Sections */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    footer {
+      text-align: center; padding: 1.5rem; color: var(--muted);
+      font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <span>Study Hub</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('home', this)">Home</button>
+      <button class="nav-btn" onclick="switchTab('batches', this)">Batches</button>
+      <button class="nav-btn" onclick="switchTab('notes', this)">Quick Notes</button>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HOME TAB -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div>
+          <h1>Welcome to Study Hub</h1>
+          <p>Focused preparation workspace for General Studies, Current Affairs, PYQs, and structured batch tracking—clean and distraction-free.</p>
+          <div class="hero-actions">
+            <button class="btn btn-white" onclick="switchTab('batches', document.querySelectorAll('.nav-btn')[1])">Explore Batches</button>
+            <button class="btn btn-outline" onclick="switchTab('notes', document.querySelectorAll('.nav-btn')[2])">Open Study Notes</button>
+          </div>
+        </div>
+
+        <div class="timer-box">
+          <div style="font-size: 0.8rem; opacity: 0.85;">Focus Desk Timer</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="t-btn" onclick="startTimer()">Start</button>
+            <button class="t-btn" onclick="pauseTimer()">Pause</button>
+            <button class="t-btn" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Featured Study Tracks</h2>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- BATCHES TAB -->
+    <section id="batches" class="section">
+      <div class="toolbar">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search batch, subject, or topic..." oninput="renderBatches()" />
+        <div class="filter-group">
+          <button class="chip active" onclick="setFilter('All', this)">All</button>
+          <button class="chip" onclick="setFilter('Foundation', this)">Foundation</button>
+          <button class="chip" onclick="setFilter('Practice', this)">PYQ & MCQ</button>
+          <button class="chip" onclick="setFilter('Current Affairs', this)">Current Affairs</button>
+        </div>
+      </div>
+      <div class="grid" id="batchesGrid"></div>
+    </section>
+
+    <!-- NOTES TAB -->
+    <section id="notes" class="section">
+      <div class="card">
+        <div>
+          <span class="badge">Personal Scratchpad</span>
+          <h3>Quick Revision Notes (Auto-Saved)</h3>
+          <p>Aapke likhe hue points aapke browser mein automatically save rahenge.</p>
+          <textarea id="notePad" rows="10" style="width:100%; padding:0.9rem; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:0.95rem;" placeholder="Yahan apne important points, formulas, ya daily targets likhein..."></textarea>
+        </div>
+        <div class="card-footer" style="margin-top:1rem;">
+          <span class="tag" id="saveStatus">Saved locally</span>
+          <button class="btn-primary" onclick="clearNotes()">Clear Notes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for Batch Details -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModal(event)">
+    <div class="modal">
+      <span class="badge" id="modalCategory">Category</span>
+      <h2 id="modalTitle">Batch Title</h2>
+      <p style="color:var(--muted); font-size:0.9rem;" id="modalDesc"></p>
+      <ul id="modalTopics"></ul>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn-primary" onclick="document.getElementById('detailModal').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Study Hub &bull; Clean Static Edition &bull; Curated by Gourav
+  </footer>
+
+  <script>
+    const batchesData = [
+      {
+        id: 1,
+        title: "GS Foundation Batch",
+        category: "Foundation",
+        tag: "History • Polity • Geography",
+        desc: "Complete conceptual coverage of core General Studies subjects with concise revision modules.",
+        topics: ["Ancient, Medieval & Modern History", "Indian Polity & Constitution", "Indian & World Geography", "Core Economy Concepts"]
+      },
+      {
+        id: 2,
+        title: "7-Year Prelims PYQ Series",
+        category: "Practice",
+        tag: "Topic-Wise MCQs",
+        desc: "Structured previous year question sets with detailed elimination tricks and trend analysis.",
+        topics: ["Subject-wise 7-Year Question Bank", "High-Yield Repeated Themes", "Timed Mock Practice Sets"]
+      },
+      {
+        id: 3,
+        title: "Daily Current Affairs Digest",
+        category: "Current Affairs",
+        tag: "National & State Focus",
+        desc: "Crisp daily and monthly current affairs notes tailored for quick revision.",
+        topics: ["National & International Events", "Government Schemes & Reports", "State-Specific Updates & Economy"]
+      },
+      {
+        id: 4,
+        title: "Special GK & Economy Booster",
+        category: "Foundation",
+        tag: "Budget • Survey • Static GK",
+        desc: "Focused module covering economic survey highlights, budget key points, and state special facts.",
+        topics: ["Latest Budget & Economic Survey", "Census & Demographic Data", "Art, Culture & Regional History"]
+      }
+    ];
+
+    let currentFilter = 'All';
+
+    function renderCards(list, targetId) {
+      const container = document.getElementById(targetId);
+      if (!list.length) {
+        container.innerHTML = `<p style="color:var(--muted);">No matching batches found.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="card">
+          <div>
+            <span class="badge">${item.category}</span>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">${item.tag}</span>
+            <button class="btn-primary" onclick="openModal(${item.id})">View Syllabus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBatches() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = batchesData.filter(b => {
+        const matchesCat = currentFilter === 'All' || b.category === currentFilter;
+        const matchesText = b.title.toLowerCase().includes(query) || b.desc.toLowerCase().includes(query) || b.tag.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+      renderCards(filtered, 'batchesGrid');
+    }
+
+    function setFilter(cat, el) {
+      currentFilter = cat;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderBatches();
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function openModal(id) {
+      const item = batchesData.find(b => b.id === id);
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalTopics').innerHTML = item.topics.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'detailModal') e.target.classList.remove('open');
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeToggle').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+      localStorage.setItem('studyhub_theme', isDark ? 'light' : 'dark');
+    }
+
+    // Focus Timer
+    let seconds = 25 * 60;
+    let timerInterval = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (seconds > 0) { seconds--; updateTimerUI(); }
+        else { clearInterval(timerInterval); timerInterval = null; alert('Focus session complete!'); }
+      }, 1000);
+    }
+    function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+    function resetTimer() { pauseTimer(); seconds = 25 * 60; updateTimerUI(); }
+
+    // Auto-save Notes
+    const notePad = document.getElementById('notePad');
+    notePad.value = localStorage.getItem('studyhub_notes') || '';
+    notePad.addEventListener('input', () => {
+      localStorage.setItem('studyhub_notes', notePad.value);
+      document.getElementById('saveStatus').textContent = 'Saved just now';
+    });
+    function clearNotes() {
+      notePad.value = '';
+      localStorage.removeItem('studyhub_notes');
+      document.getElementById('saveStatus').textContent = 'Cleared';
+    }
+
+    // Init
+    if (localStorage.getItem('studyhub_theme') === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+      document.getElementById('themeToggle').textContent = '☀️ Light';
+    }
+    renderCards(batchesData.slice(0, 3), 'featuredGrid');
+    renderBatches();
+  </script>
+</body>
+</html>
